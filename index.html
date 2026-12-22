@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SimHub Unavailable</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08), transparent 35%),
+                linear-gradient(135deg, #101010, #1b1b1b 50%, #0c0c0c);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+        }
+
+        /* Background glass effect */
+        .background-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.035);
+            filter: blur(100px);
+
+            pointer-events: none;
+        }
+
+        /* Main glass panel */
+        .container {
+            position: relative;
+            width: min(520px, calc(100% - 40px));
+
+            padding: 45px 40px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.075);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+
+            border-radius: 28px;
+
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+            animation: appear 0.6s ease;
+        }
+
+        /* Warning icon */
+        .icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.22);
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.6px;
+
+            margin-bottom: 12px;
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 16px;
+            line-height: 1.6;
+
+            margin-bottom: 22px;
+        }
+
+        /* Service name */
+        .service-box {
+            display: inline-block;
+
+            padding: 10px 18px;
+            margin-bottom: 30px;
+
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            color: rgba(255, 255, 255, 0.9);
+
+            font-size: 15px;
+            font-weight: 500;
+
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .service-label {
+            color: rgba(255, 255, 255, 0.45);
+            margin-right: 5px;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 130px;
+
+            padding: 12px 20px;
+
+            border-radius: 14px;
+
+            color: white;
+            text-decoration: none;
+
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.07);
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+
+            background: rgba(255, 255, 255, 0.14);
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        /* Small footer */
+        .footer {
+            margin-top: 28px;
+
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <main class="container">
+
+        <div class="icon">
+            ⚠️
+        </div>
+
+        <h1>SimHub Unavailable</h1>
+
+        <p class="message">
+            SimHub is currently unavailable due to unexpected difficulties.
+            Please try again later.
+        </p>
+
+        <div class="service-box">
+            <span class="service-label">Reason:</span>
+            <span id="serviceName">Unknown</span>
+        </div>
+
+        <div class="buttons">
+            <a href="javascript:history.back()" class="button">
+                ← Go Back To Status Check
+            </a>
+        </div>
+
+        <div class="footer">
+            Please try again later.
+        </div>
+
+    </main>
+
+</body>
+</html>
